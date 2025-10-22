@@ -1,5 +1,8 @@
 {
 	"hello": "hello",
 	"default": "The operation completed successfully..",
-	"Error fetching from TMDB": "Error fetching from TMDB"
+	"Error fetching from TMDB": "Error fetching from TMDB",
+	"This_User_is_not_Verified": "This_User_is_not_Verified",
+	"Incorrect_Password": "Incorrect_Password",
+	"not_authorized_old_Token": "not_authorized_old_Token"
 }

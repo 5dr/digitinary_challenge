@@ -5,7 +5,7 @@ import { tmdbClient } from "../../helpers/tmdbClient.service";
 import HttpException from "../../utils/httpException";
 import { GetMoviesFromTMDBQuery } from "./tmdb_client";
 
-const { Genre, Movie, MovieGenreRelation } = db;
+const { Genre, Movie } = db;
 
 @injectable()
 export class TMDBClientService {
@@ -36,7 +36,7 @@ export class TMDBClientService {
           const genres = await Genre.findAll({
             where: { id: movie.genre_ids },
           });
-          
+
           const movieInstance = await Movie.findByPk(movie.id);
           await movieInstance?.setGenres(genres);
         }

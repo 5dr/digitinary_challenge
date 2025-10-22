@@ -16,7 +16,7 @@ import {
 export class UsersValidation {
   public register(registerParams: RegisterParams) {
     const schema = Joi.object({
-      username: Joi.string().trim().required().messages(joiConst),
+      full_name: Joi.string().trim().required().messages(joiConst),
       email: Joi.string().trim().email().required().messages(joiConst),
       phone: Joi.string().trim().required().messages(joiConst),
       password: Joi.string()
@@ -43,7 +43,7 @@ export class UsersValidation {
   public updateUser(updateUserParams: UpdateUserParams) {
     const schema = Joi.object({
       email: Joi.string().trim().email().optional().messages(joiConst),
-      username: Joi.string().trim().required().messages(joiConst),
+      full_name: Joi.string().trim().optional().messages(joiConst),
       phone: Joi.string().trim().optional().messages(joiConst),
     }).options({ abortEarly: true });
 

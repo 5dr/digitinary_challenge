@@ -10,7 +10,6 @@ import {
   Security,
   Delete,
   Queries,
-  Path,
   Body,
 } from "tsoa";
 import { ExtQuery, ExtendedRequest, response } from "../../types";
@@ -42,7 +41,7 @@ export class FilesController extends Controller {
   }
 
   @Security("jwt", [Roles.ADMIN, Roles.USER])
-  @Delete("{url}")
+  @Delete("")
   public async removeFile(
     @Request() req: ExtendedRequest,
     @Body() requestBody: { url: string },

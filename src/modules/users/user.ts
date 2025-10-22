@@ -2,14 +2,14 @@ import { response } from "../../types";
 
 export interface UserType {
   id: number;
-  username: string;
+  full_name: string;
   phone: string;
   avatar: string;
   email: string;
 }
 
 export interface RegisterParams {
-  username: string;
+  full_name: string;
   email: string;
   password: string;
   phone: string;
@@ -31,7 +31,7 @@ export interface UserLoginParams {
 
 export interface UpdateUserParams {
   email?: string;
-  username?: string;
+  full_name?: string;
   phone?: string;
 }
 

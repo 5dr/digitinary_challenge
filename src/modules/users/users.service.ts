@@ -50,8 +50,8 @@ export class UsersService {
         id: user.id,
         email: user.email,
         phone: user.phone,
-        username: user.username,
-        avatar: user.avatar,
+        full_name: user.full_name,
+        avatar: null,
       },
       accessToken: token,
     };
@@ -95,7 +95,7 @@ export class UsersService {
         id: user.id,
         email: user.email,
         phone: user.phone,
-        username: user.username,
+        full_name: user.full_name,
         avatar: user.avatar,
       },
       accessToken: token,
@@ -145,7 +145,7 @@ export class UsersService {
   public async getUser(id: number): Promise<UserType> {
     const user = await User.findOne({
       where: { id },
-      attributes: ["id", "email", "username", "phone", "avatar"],
+      attributes: ["id", "email", "full_name", "phone", "avatar"],
     });
 
     if (!user) throw new HttpException(404, "User_not_Exist");

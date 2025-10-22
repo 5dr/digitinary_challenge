@@ -36,11 +36,12 @@ export class UsersController extends Controller {
     @Request() req: ExtendedRequest,
     @Body() requestBody: RegisterParams,
     @Queries() queryParams: ExtQuery
-  ): Promise<response> {
+  ): Promise<RegisterOutput> {
     req.context.logger.info("register");
     this.setStatus(201);
-    await this.usersService.register(requestBody);
+    const data = await this.usersService.register(requestBody);
     return {
+      data,
       flag: true,
       status: 201,
       message: req.__("default"),
@@ -142,6 +143,23 @@ export class UsersController extends Controller {
     const userId = parseInt(req.context.userId);
 
     await this.usersService.deleteUser(userId);
+    return {
+      flag: true,
+      status: 200,
+      message: req.__("default"),
+    };
+  }
+
+  @Security("jwt", [Roles.USER])
+  @Put("imageProfile")
+  public async imageProfile(
+    @Request() req: ExtendedRequest,
+    @Body() requestBody: { avatar: string },
+    @Queries() queryParams: ExtQuery
+  ): Promise<response> {
+    req.context.logger.info("image Profile User");
+    const id = parseInt(req.context.userId);
+    await this.usersService.imageProfile(requestBody, id);
     return {
       flag: true,
       status: 200,

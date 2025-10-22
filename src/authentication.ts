@@ -44,7 +44,7 @@ export const expressAuthentication = async (
 
         const user = await User.findByPk(decoded.id);
         if (!user) throw new HttpException(404, "User_not_Exist");
-        if (user.isVerified)
+        if (!user.isVerified)
           throw new HttpException(403, "This_User_is_not_Verified");
         if (user.isDeleted)
           throw new HttpException(403, "This_User_is_Deleted");
