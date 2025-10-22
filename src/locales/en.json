@@ -1,4 +1,5 @@
 {
 	"hello": "hello",
-	"default": "The operation completed successfully.."
+	"default": "The operation completed successfully..",
+	"Error fetching from TMDB": "Error fetching from TMDB"
 }

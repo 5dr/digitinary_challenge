@@ -1,4 +1,5 @@
 import ApiToken from "./models/api_tokens.model";
+import Genre from "./models/genre.model";
 import User from "./models/user.model";
 import { sequelize } from "./mysql";
 
@@ -6,6 +7,7 @@ const db = {
   connection: sequelize,
   User: User,
   ApiToken: ApiToken,
+  Genre: Genre,
 };
 
 ///////// relation user and ApiToken

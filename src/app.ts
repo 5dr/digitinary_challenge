@@ -22,8 +22,11 @@ import { UsersValidation } from "./modules/users/user.validation";
 import { TokenService } from "./helpers/token.service";
 import { FilesController } from "./modules/files/files.controller";
 import { FilesService } from "./modules/files/files.service";
+import { TMDBClientController } from "./modules/tmdb_client/tmdb_client.controller";
+import { TMDBClientService } from "./modules/tmdb_client/tmdb_client.service";
+import { TMDBClientValidation } from "./modules/tmdb_client/tmdb_client.validation";
 
-const port = config.PORT || 3000;
+const port = config.PORT || 8080;
 
 export default class App {
   private server: Express;
@@ -102,9 +105,13 @@ export default class App {
   }
 
   private setupIoc() {
+    iocContainer.bind(UsersController).toSelf();
     iocContainer.bind(UsersService).toSelf().inSingletonScope();
     iocContainer.bind(UsersValidation).toSelf().inSingletonScope();
-    iocContainer.bind(UsersController).toSelf();
+
+    iocContainer.bind(TMDBClientController).toSelf();
+    iocContainer.bind(TMDBClientService).toSelf().inSingletonScope();
+    iocContainer.bind(TMDBClientValidation).toSelf().inSingletonScope();
 
     iocContainer.bind(FilesController).toSelf();
     iocContainer.bind(FilesService).toSelf().inSingletonScope();
@@ -114,7 +121,7 @@ export default class App {
 
   start() {
     this.server.listen(port, () =>
-      logger.info(`FM90 app listening at http://localhost:${port}`)
+      logger.info(`tmdb app listening at http://localhost:${port}`)
     );
   }
 }
