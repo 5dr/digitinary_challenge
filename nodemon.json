@@ -1,0 +1,11 @@
+{
+  "watch": ["src"],
+  "ext": "ts",
+  "ignore": [
+    "src/**/*.spec.ts",
+    "src/routes/*.ts",
+    "src/swagger.json",
+    "src/scripts/*.ts"
+  ],
+  "exec": "ts-node ./src/index.ts"
+}
