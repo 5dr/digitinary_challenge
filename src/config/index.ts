@@ -6,7 +6,6 @@ import production from "./config.production";
 const env = process.env.NODE_ENV || "dev";
 
 // tslint:disable-next-line: no-console
-console.log("env", env);
 
 const configFiles: any = {
   dev,

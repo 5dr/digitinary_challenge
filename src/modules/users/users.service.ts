@@ -19,8 +19,8 @@ const { User, ApiToken } = db;
 
 @injectable()
 export class UsersService {
-  @inject(UsersValidation) private readonly usersValidation: UsersValidation;
-  @inject(TokenService) private readonly tokenService: TokenService;
+  @inject(UsersValidation) private usersValidation: UsersValidation;
+  @inject(TokenService) private tokenService: TokenService;
 
   public async register(params: RegisterParams): Promise<GetRegister> {
     this.usersValidation.register(params);
