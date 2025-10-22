@@ -1,6 +1,6 @@
 import { hashPassword } from "../../utils/helper";
 import { sequelize } from "../mysql";
-const { DataTypes } = require("sequelize");
+import { DataTypes } from "sequelize";
 
 const User = sequelize.define(
   "user",

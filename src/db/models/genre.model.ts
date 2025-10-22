@@ -1,5 +1,5 @@
 import { sequelize } from "../mysql";
-const { DataTypes } = require("sequelize");
+import { DataTypes } from "sequelize";
 
 const Genre = sequelize.define(
   "genre",

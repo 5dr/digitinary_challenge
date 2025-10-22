@@ -211,6 +211,19 @@
 				"type": "object",
 				"additionalProperties": false
 			},
+			"GetMoviesFromTMDBQuery": {
+				"properties": {
+					"lang": {
+						"$ref": "#/components/schemas/Lang"
+					},
+					"page": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"type": "object",
+				"additionalProperties": false
+			},
 			"UploadFileOutput": {
 				"properties": {
 					"message": {
@@ -567,6 +580,46 @@
 						"required": false,
 						"schema": {
 							"$ref": "#/components/schemas/Lang"
+						}
+					}
+				]
+			}
+		},
+		"/tmdb/movies": {
+			"get": {
+				"operationId": "SyncMoviesFromTMDB",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/response"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"tmdb"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "lang",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/Lang"
+						}
+					},
+					{
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
 						}
 					}
 				]

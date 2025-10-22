@@ -1,5 +1,7 @@
 import ApiToken from "./models/api_tokens.model";
 import Genre from "./models/genre.model";
+import Movie from "./models/movie.model";
+import MovieGenreRelation from "./models/movie_genre_relation.model";
 import User from "./models/user.model";
 import { sequelize } from "./mysql";
 
@@ -8,6 +10,8 @@ const db = {
   User: User,
   ApiToken: ApiToken,
   Genre: Genre,
+  Movie: Movie,
+  MovieGenreRelation: MovieGenreRelation,
 };
 
 ///////// relation user and ApiToken
@@ -18,5 +22,10 @@ User.hasMany(ApiToken, {
 });
 ApiToken.belongsTo(User, { foreignKey: "user_id" });
 ///////// relation user and ApiToken
+
+///////// relation Genre and Movie
+Movie.belongsToMany(Genre, { through: MovieGenreRelation, foreignKey: "movie_id" });
+Genre.belongsToMany(Movie, { through: MovieGenreRelation, foreignKey: "genre_id" });
+///////// relation Genre and Movie
 
 export default db;
