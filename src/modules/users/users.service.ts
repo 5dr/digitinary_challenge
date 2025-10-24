@@ -137,7 +137,7 @@ export class UsersService {
     const user = await User.findByPk(id);
     if (!user) throw new HttpException(404, "User_not_Exist");
 
-    User.update({ isDeleted: true });
+    user.update({ isDeleted: true });
 
     // User.update({ isDeleted: true }, { where: { id } });
   }
