@@ -12,8 +12,9 @@ import {
   Tags,
   Put,
   Delete,
+  Path,
 } from "tsoa";
-import { GetMoviesOutput, GetMoviesQuery } from "./movie";
+import { AddRateParams, GetMoviesOutput, GetMoviesQuery } from "./movie";
 import { inject } from "inversify";
 import { MovieService } from "./movie.service";
 
@@ -35,6 +36,25 @@ export class MovieController extends Controller {
 
     return {
       data,
+      flag: true,
+      status: 200,
+      message: req.__("default"),
+    };
+  }
+
+  @Security("jwt", [Roles.USER])
+  @Post("rate/{movie_id}")
+  public async rateMovie(
+    @Request() req: ExtendedRequest,
+    @Body() requestBody: AddRateParams,
+    @Queries() queryParams: ExtQuery,
+    @Path() movie_id: number
+  ): Promise<response> {
+    req.context.logger.info("rateMovie");
+    const user_id = parseInt(req.context.userId);
+
+    await this.movieService.rateMovie(requestBody, user_id, movie_id);
+    return {
       flag: true,
       status: 200,
       message: req.__("default"),

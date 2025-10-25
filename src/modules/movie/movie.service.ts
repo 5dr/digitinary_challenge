@@ -1,13 +1,14 @@
-import { getPagingData } from "../../utils/helper";
+import { getPagingData, round } from "../../utils/helper";
 import { inject, injectable } from "inversify";
 import db from "../../db/db_Tables";
-import { GetMovies, GetMoviesQuery } from "./movie";
+import { AddRateParams, GetMovies, GetMoviesQuery } from "./movie";
 import { Op } from "sequelize";
 import { MovieValidation } from "./movie.validation";
 import { GenreType } from "../../types";
 import redisClient from "../../config/redis";
+import HttpException from "../../utils/httpException";
 
-const { Movie, Genre } = db;
+const { Movie, Genre, RateMovie } = db;
 
 @injectable()
 export class MovieService {
@@ -101,5 +102,43 @@ export class MovieService {
     await redisClient.set(cacheKey, JSON.stringify(data), { EX: 60 * 5 });
 
     return data;
+  }
+
+  public async rateMovie(
+    { rate }: AddRateParams,
+    user_id: number,
+    movie_id: number
+  ): Promise<void> {
+    this.movieValidation.rateMovie({ rate });
+
+    const movie = await Movie.findByPk(movie_id);
+    if (!movie) throw new HttpException(404, "movie_not_Exist");
+
+    const rateMovie = await RateMovie.findOne({ where: { movie_id, user_id } });
+
+    if (rateMovie) {
+      let totalRate = movie.vote_count * movie.vote_average;
+      totalRate -= rateMovie.rate;
+      totalRate += rate;
+
+      await movie.update({
+        vote_average: round(totalRate / movie.vote_count, 1000),
+      });
+    } else {
+      let totalRate = movie.vote_count * movie.vote_average;
+      totalRate += rate;
+
+      await movie.update({
+        vote_average: round(totalRate / (movie.vote_count + 1), 1000),
+        vote_count: movie.vote_count + 1,
+      });
+
+      await RateMovie.create({ movie_id, user_id, rate });
+    }
+
+    const keys = await redisClient.keys("movies:*");
+    for (const key of keys) {
+      await redisClient.del(key);
+    }
   }
 }

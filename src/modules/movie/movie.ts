@@ -30,3 +30,7 @@ export interface GetMoviesQuery extends ExtPaginationSearchQuery {
   genre?: GenreType[];
   adult?: boolean;
 }
+
+export interface AddRateParams {
+  rate: number;
+}

@@ -90,3 +90,7 @@ export const getPagingData = (allData: any, page: number, limit: number) => {
 
   return all;
 };
+
+export const round = (num: number, round: number) => {
+  return Math.round(num * round) / round;
+};

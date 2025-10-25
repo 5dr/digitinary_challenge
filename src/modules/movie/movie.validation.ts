@@ -5,7 +5,7 @@ import {
 import Joi from "joi";
 import joiConst from "../../constant/joi.const";
 import { injectable } from "inversify";
-import {} from "./movie";
+import { AddRateParams } from "./movie";
 
 @injectable()
 export class MovieValidation {
@@ -17,6 +17,14 @@ export class MovieValidation {
         .min(1888)
         .max(new Date().getFullYear())
         .messages(joiConst),
+    }).options({ abortEarly: true });
+
+    checkErrorValidation(schema, params);
+  }
+
+  public rateMovie(params: AddRateParams) {
+    const schema = Joi.object({
+      rate: Joi.number().min(0).max(10).required().messages(joiConst),
     }).options({ abortEarly: true });
 
     checkErrorValidation(schema, params);
