@@ -395,6 +395,35 @@
 				"type": "object",
 				"additionalProperties": false
 			},
+			"GetWatchListOutput": {
+				"properties": {
+					"message": {
+						"type": "string"
+					},
+					"status": {
+						"type": "number",
+						"format": "double"
+					},
+					"flag": {
+						"type": "boolean",
+						"enum": [
+							true
+						],
+						"nullable": false
+					},
+					"data": {
+						"items": {
+							"$ref": "#/components/schemas/MovieType"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
 			"UploadFileOutput": {
 				"properties": {
 					"message": {
@@ -996,6 +1025,133 @@
 						}
 					}
 				}
+			}
+		},
+		"/movies/watchList/{movie_id}": {
+			"post": {
+				"operationId": "AddWatchList",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/response"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"movies"
+				],
+				"security": [
+					{
+						"jwt": [
+							"user"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "movie_id",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "lang",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/Lang"
+						}
+					}
+				]
+			},
+			"delete": {
+				"operationId": "RemoveWatchList",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/response"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"movies"
+				],
+				"security": [
+					{
+						"jwt": [
+							"user"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "movie_id",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "lang",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/Lang"
+						}
+					}
+				]
+			}
+		},
+		"/movies/watchList": {
+			"get": {
+				"operationId": "GetWatchList",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetWatchListOutput"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"movies"
+				],
+				"security": [
+					{
+						"jwt": [
+							"user"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "lang",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/Lang"
+						}
+					}
+				]
 			}
 		},
 		"/files/uploadFile": {

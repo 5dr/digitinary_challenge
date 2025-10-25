@@ -3,19 +3,9 @@ import fs from "fs";
 import path from "path";
 import HttpException from "./httpException";
 
-// const { Setting, Area, UserAddress } = db;
-
 export const hashPassword = (password: string) => bcrypt.hashSync(password, 8);
 export const comparePasswords = async (sPassword: string, hPassword: string) =>
   await bcrypt.compare(sPassword, hPassword);
-
-export const generateRandomCode = (length: number) => {
-  let result = "";
-  for (let i = 0; i < length; i++) {
-    result += "0123456789".charAt(Math.floor(Math.random() * 10));
-  }
-  return result;
-};
 
 export const removeFile = (filename: string) => {
   try {
@@ -53,19 +43,6 @@ export const checkFile = (filename: string) => {
     return flag;
   } catch (e) {
     return false;
-  }
-};
-
-export const checkAsyncErrorValidation = async (schema: any, params: any) => {
-  try {
-    const { error } = await schema.validateAsync(params);
-
-    if (error)
-      throw new HttpException(422, JSON.parse(error.details[0]?.message));
-  } catch (error) {
-    console.log({ error });
-    if (error instanceof HttpException) throw error;
-    throw new HttpException(422, JSON.parse(error.details[0]?.message));
   }
 };
 

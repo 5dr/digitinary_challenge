@@ -1,5 +1,4 @@
 import {
-  checkAsyncErrorValidation,
   checkErrorValidation,
 } from "./../../utils/helper";
 import Joi from "joi";

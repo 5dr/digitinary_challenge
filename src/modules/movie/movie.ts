@@ -34,3 +34,7 @@ export interface GetMoviesQuery extends ExtPaginationSearchQuery {
 export interface AddRateParams {
   rate: number;
 }
+
+export interface GetWatchListOutput extends response {
+  data: MovieType[];
+}
