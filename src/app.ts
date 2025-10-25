@@ -25,6 +25,9 @@ import { FilesService } from "./modules/files/files.service";
 import { TMDBClientController } from "./modules/tmdb_client/tmdb_client.controller";
 import { TMDBClientService } from "./modules/tmdb_client/tmdb_client.service";
 import { TMDBClientValidation } from "./modules/tmdb_client/tmdb_client.validation";
+import { MovieController } from "./modules/movie/movie.controller";
+import { MovieService } from "./modules/movie/movie.service";
+import { MovieValidation } from "./modules/movie/movie.validation";
 
 const port = config.PORT || 8080;
 
@@ -112,6 +115,10 @@ export default class App {
     iocContainer.bind(TMDBClientController).toSelf();
     iocContainer.bind(TMDBClientService).toSelf().inSingletonScope();
     iocContainer.bind(TMDBClientValidation).toSelf().inSingletonScope();
+
+    iocContainer.bind(MovieController).toSelf();
+    iocContainer.bind(MovieService).toSelf().inSingletonScope();
+    iocContainer.bind(MovieValidation).toSelf().inSingletonScope();
 
     iocContainer.bind(FilesController).toSelf();
     iocContainer.bind(FilesService).toSelf().inSingletonScope();

@@ -24,8 +24,19 @@ ApiToken.belongsTo(User, { foreignKey: "user_id" });
 ///////// relation user and ApiToken
 
 ///////// relation Genre and Movie
-Movie.belongsToMany(Genre, { through: MovieGenreRelation, foreignKey: "movie_id" });
-Genre.belongsToMany(Movie, { through: MovieGenreRelation, foreignKey: "genre_id" });
+Movie.belongsToMany(Genre, {
+  through: MovieGenreRelation,
+  foreignKey: "movie_id",
+});
+Genre.belongsToMany(Movie, {
+  through: MovieGenreRelation,
+  foreignKey: "genre_id",
+});
+Movie.belongsToMany(Genre, {
+  through: MovieGenreRelation,
+  foreignKey: "movie_id",
+  as: "AllGenres", 
+});
 ///////// relation Genre and Movie
 
 export default db;

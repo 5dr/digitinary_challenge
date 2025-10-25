@@ -224,6 +224,164 @@
 				"type": "object",
 				"additionalProperties": false
 			},
+			"MovieType": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"original_title": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					},
+					"original_language": {
+						"type": "string"
+					},
+					"overview": {
+						"type": "string"
+					},
+					"adult": {
+						"type": "string"
+					},
+					"release_date": {
+						"type": "string"
+					},
+					"vote_average": {
+						"type": "string"
+					},
+					"vote_count": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"original_title",
+					"title",
+					"original_language",
+					"overview",
+					"adult",
+					"release_date",
+					"vote_average",
+					"vote_count"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"GetMovies": {
+				"properties": {
+					"totalItems": {
+						"type": "number",
+						"format": "double"
+					},
+					"totalPage": {
+						"type": "number",
+						"format": "double"
+					},
+					"currentPage": {
+						"type": "number",
+						"format": "double"
+					},
+					"data": {
+						"items": {
+							"$ref": "#/components/schemas/MovieType"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"totalItems",
+					"totalPage",
+					"currentPage",
+					"data"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"GetMoviesOutput": {
+				"properties": {
+					"message": {
+						"type": "string"
+					},
+					"status": {
+						"type": "number",
+						"format": "double"
+					},
+					"flag": {
+						"type": "boolean",
+						"enum": [
+							true
+						],
+						"nullable": false
+					},
+					"data": {
+						"$ref": "#/components/schemas/GetMovies"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"GenreType": {
+				"enum": [
+					"Adventure",
+					"Fantasy",
+					"Animation",
+					"Drama",
+					"Horror",
+					"Action",
+					"Comedy",
+					"History",
+					"Western",
+					"Thriller",
+					"Crime",
+					"Documentary",
+					"Science Fiction",
+					"Mystery",
+					"Music",
+					"Romance",
+					"Family",
+					"War",
+					"TV Movie"
+				],
+				"type": "string"
+			},
+			"GetMoviesQuery": {
+				"properties": {
+					"lang": {
+						"$ref": "#/components/schemas/Lang"
+					},
+					"offset": {
+						"type": "number",
+						"format": "double"
+					},
+					"limit": {
+						"type": "number",
+						"format": "double"
+					},
+					"search": {
+						"type": "string"
+					},
+					"release_year": {
+						"type": "number",
+						"format": "double"
+					},
+					"genre": {
+						"items": {
+							"$ref": "#/components/schemas/GenreType"
+						},
+						"type": "array"
+					},
+					"adult": {
+						"type": "boolean"
+					}
+				},
+				"type": "object",
+				"additionalProperties": false
+			},
 			"UploadFileOutput": {
 				"properties": {
 					"message": {
@@ -675,6 +833,97 @@
 						"schema": {
 							"format": "double",
 							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/movies": {
+			"get": {
+				"operationId": "GetMovies",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetMoviesOutput"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"movies"
+				],
+				"security": [
+					{
+						"jwt": [
+							"user"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "lang",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/Lang"
+						}
+					},
+					{
+						"in": "query",
+						"name": "offset",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "search",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "release_year",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "genre",
+						"required": false,
+						"schema": {
+							"type": "array",
+							"items": {
+								"$ref": "#/components/schemas/GenreType"
+							}
+						}
+					},
+					{
+						"in": "query",
+						"name": "adult",
+						"required": false,
+						"schema": {
+							"type": "boolean"
 						}
 					}
 				]

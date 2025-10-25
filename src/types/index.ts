@@ -40,14 +40,24 @@ export interface GetModel {
   currentPage: number;
 }
 
-export enum StaticPageType {
-  ABOUT = "about",
-  FAQS = "faqs",
-  PRIVACY = "Privacy",
-}
-
-export enum RequestsType {
-  ONLINE_COURSE = "online_course",
-  SHORT_COURSE = "short_course",
-  STUDY_ABROAD = "study_abroad",
+export enum GenreType {
+  ADVENTURE = "Adventure",
+  FANTASY = "Fantasy",
+  ANIMATION = "Animation",
+  DRAMA = "Drama",
+  HORROR = "Horror",
+  ACTION = "Action",
+  COMEDY = "Comedy",
+  HISTORY = "History",
+  WESTERN = "Western",
+  THRILLER = "Thriller",
+  CRIME = "Crime",
+  DOCUMENTARY = "Documentary",
+  SCIENCE_FICTION = "Science Fiction",
+  MYSTERY = "Mystery",
+  MUSIC = "Music",
+  ROMANCE = "Romance",
+  FAMILY = "Family",
+  WAR = "War",
+  TV_MOVIE = "TV Movie",
 }
