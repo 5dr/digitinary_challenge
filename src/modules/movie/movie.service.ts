@@ -5,6 +5,7 @@ import { GetMovies, GetMoviesQuery } from "./movie";
 import { Op } from "sequelize";
 import { MovieValidation } from "./movie.validation";
 import { GenreType } from "../../types";
+import redisClient from "../../config/redis";
 
 const { Movie, Genre } = db;
 
@@ -46,6 +47,22 @@ export class MovieService {
       ];
     }
 
+    const cacheKey = `movies:${JSON.stringify({
+      offset,
+      limit,
+      search,
+      release_year,
+      genre,
+      adult,
+    })}`;
+
+    const cachedData = await redisClient.get(cacheKey);
+
+    if (cachedData) {
+      const parsed = JSON.parse(cachedData.toString());
+      return parsed;
+    }
+
     const movies = await Movie.findAndCountAll({
       where: filter,
       offset,
@@ -80,6 +97,9 @@ export class MovieService {
     });
 
     const data: GetMovies = getPagingData(movies, offset, limit);
+
+    await redisClient.set(cacheKey, JSON.stringify(data), { EX: 60 * 5 });
+
     return data;
   }
 }
