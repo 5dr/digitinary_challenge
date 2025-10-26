@@ -17,9 +17,4 @@ export class TokenService {
   verifyJWT(token: string): JWTPayload {
     return jwt.verify(token, this.secret) as JWTPayload;
   }
-
-  generateOTP(): string {
-    // return Math.floor(1000 + Math.random() * 9000).toString();
-    return "1234";
-  }
 }

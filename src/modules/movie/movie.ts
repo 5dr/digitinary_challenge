@@ -15,6 +15,7 @@ export interface MovieType {
   release_date: string;
   vote_average: string;
   vote_count: string;
+  genres?: string[];
 }
 
 export interface GetMovies extends GetModel {

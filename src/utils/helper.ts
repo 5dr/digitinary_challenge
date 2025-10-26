@@ -26,26 +26,6 @@ export const removeFile = (filename: string) => {
   }
 };
 
-export const checkFile = (filename: string) => {
-  try {
-    const ext = path.extname(filename).toLowerCase();
-    let flag: boolean = false;
-    if (
-      ext === ".jpg" ||
-      ext === ".png" ||
-      ext === ".jpeg" ||
-      ext === ".webp"
-    ) {
-      flag = fs.existsSync(`./public/images/${filename}`);
-    } else {
-      flag = fs.existsSync(`./public/others/${filename}`);
-    }
-    return flag;
-  } catch (e) {
-    return false;
-  }
-};
-
 export const checkErrorValidation = (schema: any, params: any) => {
   try {
     const { error } = schema.validate(params);

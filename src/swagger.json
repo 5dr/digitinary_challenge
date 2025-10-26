@@ -253,6 +253,12 @@
 					},
 					"vote_count": {
 						"type": "string"
+					},
+					"genres": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
