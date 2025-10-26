@@ -11,9 +11,7 @@ import {
   round,
   getPagingData,
   removeFile,
-  checkErrorValidation,
 } from "../../utils/helper";
-import HttpException from "../../utils/httpException";
 
 jest.mock("fs");
 jest.mock("path");

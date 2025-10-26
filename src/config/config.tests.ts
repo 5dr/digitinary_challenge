@@ -22,5 +22,7 @@ const tests: Config = {
   TMDB_API_KEY: process.env.TMDB_API_KEY,
   APP_NAME: process.env.APP_NAME,
   LOG_LEVEL: process.env.LOG_LEVEL,
+  REDIS_HOST: process.env.REDIS_HOST,
+  REDIS_PORT: process.env.REDIS_PORT,
 };
 export default tests;

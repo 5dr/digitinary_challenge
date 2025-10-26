@@ -20,5 +20,7 @@ const dev: Config = {
   APP_DEPLOYED: process.env.APP_DEPLOYED,
   SEND_GRID_API_KEY: process.env.SEND_GRID_API_KEY,
   TMDB_API_KEY: process.env.TMDB_API_KEY,
+  REDIS_HOST: process.env.REDIS_HOST,
+  REDIS_PORT: process.env.REDIS_PORT,
 };
 export default dev;

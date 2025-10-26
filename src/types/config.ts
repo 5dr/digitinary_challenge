@@ -15,6 +15,8 @@ export type Config = {
   };
   APP_DEPLOYED: string;
   TMDB_API_KEY: string;
+  REDIS_HOST: string;
+  REDIS_PORT: string;
   SEND_GRID_API_KEY?: string;
   APP_NAME?: string;
   LOG_LEVEL?: string;

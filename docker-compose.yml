@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: digitinary_app
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      NODE_ENV: dev
+      DEV_DB_HOST: db 
+      DEV_DB_PORT: 3306
+      DEV_DB_USER: root
+      DEV_DB_PASSWORD: ""
+      DEV_DB_NAME: tmdb
+      DEV_PORT: 8080
+      DEV_HOST: 0.0.0.0
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      APP_NAME: tmdb
+      LOG_LEVEL: debug
+      JWT_SECRET: 54sad54as1d1asd
+      EXPIRES_IN: 30days
+      TMDB_API_KEY: ac3fb14a655efba1dd7f6b9991851a54
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+  db:
+    image: mysql:8.0
+    container_name: digitinary_db
+    restart: always
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: tmdb
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: digitinary_redis
+    ports:
+      - "6379:6379"
+    restart: always
+
+volumes:
+  db_data:
